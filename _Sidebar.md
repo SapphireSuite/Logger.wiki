@@ -1,5 +1,6 @@
 - [Init](https://github.com/SapphireSuite/Logger/wiki/Init)
 - [LogLevel](https://github.com/SapphireSuite/Logger/wiki/LogLevel)
+- [LogChannel](https://github.com/SapphireSuite/Logger/wiki/LogChannel)
 - [Macros](https://github.com/SapphireSuite/Logger/wiki/Macros)
   - [SA_LOG](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_log)
   - [SA_WARN](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_warn)
