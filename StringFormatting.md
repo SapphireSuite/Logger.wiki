@@ -1,4 +1,4 @@
-**String Formatting** is a tool provided to directly paste arguments within a string using the defined [SA::ToString](https://github.com/SapphireSuite/Logger/wiki/ToString) while logging.\
+**String Formatting** is a tool provided to directly paste arguments within a string using the defined [SA::ToString](https://github.com/SapphireSuite/Logger/wiki/ToString) (tries ToWString first) while logging.\
 The formatting is made by using `%<index>` to paste the argument at `<index>` at that place.
 ```cpp
 myFloat = 1.45f;
