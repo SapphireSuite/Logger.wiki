@@ -13,7 +13,7 @@ Dets:   MyAPI initialization failed
 
 
 # Equals
-The **Equals** exception is used to ensure equality (throw on failure aka NOT equals).\
+The **Equals** exception is used to ensure **equality** (throw on failure aka NOT equals).\
 **LHS** and **RHS** arguments must be provided. Their names and values will automatically be logged as a string.
 ```cpp
 SA_ASSERT((Equals, myInt1, myInt2), MyChannel, "My details");
@@ -44,5 +44,41 @@ SA_ASSERT((Equals1, myInt1), MyChannel, "My details");
 ```
 [17:9:36] {AssertSuccess - MyChannel}   main.cpp:43 - int main()
 Msg:    myInt1 == i(1) => { 1 == 1 }: Values must be equal.
+Dets:   My details
+```
+
+
+# NotEquals
+The **NotEquals** exception is used to ensure **non-equality** (throw on failure aka EQUALS).\
+**LHS** and **RHS** arguments must be provided. Their names and values will automatically be logged as a string.
+```cpp
+SA_ASSERT((NotEquals, myInt1, myInt2), MyChannel, "My details");
+```
+```
+[17:4:4] {AssertSuccess - MyChannel}    main.cpp:38 - int main()
+Msg:    'myInt1' != 'myInt2' => { 1 != 2 }: Values must be NOT equal.
+Dets:   My details
+```
+For **float** and **double** parameters, a '_NearlyEquals_' is performed using [`std::numeric_limits<T>::epsilon()`](https://en.cppreference.com/w/cpp/types/numeric_limits/epsilon).
+
+## NotEquals0
+Specialization for friendly **not equals 0** checks.
+```cpp
+SA_ASSERT((NotEquals0, myInt1), MyChannel, "My details");
+```
+```
+[17:8:41] {AssertSuccess - MyChannel}   main.cpp:43 - int main()
+Msg:    myInt1 != i() => { 1 != 0 }: Values must be NOT equal.
+Dets:   My details
+```
+
+## NotEquals1
+Specialization for friendly **not equals 1** checks.
+```cpp
+SA_ASSERT((NotEquals1, myInt1), MyChannel, "My details");
+```
+```
+[17:9:36] {AssertFailure - MyChannel}   main.cpp:43 - int main()
+Msg:    myInt1 != i(1) => { 1 != 1 }: Values must be NOT equal.
 Dets:   My details
 ```
