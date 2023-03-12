@@ -1,3 +1,4 @@
+- [LogLevel](https://github.com/SapphireSuite/Logger/wiki/LogLevel)
 - [Exceptions](https://github.com/SapphireSuite/Logger/wiki/Exceptions)
   - [Default](https://github.com/SapphireSuite/Logger/wiki/Exception_Default)
   - [Equals](https://github.com/SapphireSuite/Logger/wiki/Exception_Equals)
