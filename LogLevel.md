@@ -1,4 +1,5 @@
 [LogLevel.hpp](https://github.com/SapphireSuite/Logger/blob/main/Include/SA/Logger/Log/LogLevel.hpp)\
+\
 Log levels are used to filter logs by severity level. The available levels are:
 
 ## Normal
