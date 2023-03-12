@@ -36,7 +36,7 @@ SA::Logger myLogger; // Single-thread (thread-unsafe) logger.
 
 // OR
 
-SA::LoggerThread myLogger; /// Multi-thread (safe) logger.
+SA::LoggerThread myLogger; // Multi-thread (safe) logger.
 
 // Register logger to static instance.
 Sa::Debug::logger = &myLogger;
