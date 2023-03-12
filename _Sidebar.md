@@ -1,5 +1,6 @@
 - [Init](https://github.com/SapphireSuite/Logger/wiki/Init)
 - [LogLevel](https://github.com/SapphireSuite/Logger/wiki/LogLevel)
+- [Macros](https://github.com/SapphireSuite/Logger/wiki/Macros)
 - [Exceptions](https://github.com/SapphireSuite/Logger/wiki/Exceptions)
   - [Default](https://github.com/SapphireSuite/Logger/wiki/Exception_Default)
   - [Equals](https://github.com/SapphireSuite/Logger/wiki/Exception_Equals)
