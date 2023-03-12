@@ -1,12 +1,21 @@
-By default, logging using [_Macros_](https://github.com/SapphireSuite/Logger/wiki/Macros) will automatically output in the console (simple logging, no colors).\
-**No initialization** is required. However, for custom implementation and advanced logging, multiple initialization are possible.
-
-### CMake
-Add the subdirectory to the build tree and link the library to your taget:
+Add the subdirectory to the **CMake** build tree and link the library to your taget:
 ```cmake
 add_subdirectory(Logger)
 target_link_libraries(<target> <link> SA_Logger)
 ```
+
+# No Init
+By default, **No initialization** is required.\
+Logging using [_Macros_](https://github.com/SapphireSuite/Logger/wiki/Macros) will automatically output in the console (simple logging, no colors).\
+```cpp
+SA_LOG("Hello, World!");
+```
+```
+[18:44:14] {Normal - Default}   main.cpp:50 - int main()
+Msg:    Hello, World!
+```
+
+However, for **custom implementation** and **advanced logging**, multiple initializations are possible.
 
 # Callback Init
 
