@@ -12,8 +12,8 @@ Code generated a warning which might cause a potential issue: implementation sho
 ## Error
 Error as occurred: serious debugging is required.
 
-### AssertSuccess
+## AssertSuccess
 Assertion test resulted in **success**. Exception **not thrown** but still log the exception to access performed test as a string.
 
-### AssertFailure
+## AssertFailure
 Assertion test resulted in **failure**. Force log exception despite any parameters before throw.
