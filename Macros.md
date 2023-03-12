@@ -1,4 +1,6 @@
-Helper C++ Macros are provided for user-friendly logging.
+Helper C++ Macros are provided for user-friendly logging.\
+\
+See example [main.cpp](https://github.com/SapphireSuite/Logger/blob/main/Tests/Prototype/main.cpp) for more examples.
 
 # SA_LOG
 The _SA_LOG_ macro is used to log **anything** with an optional level, channel and details:
