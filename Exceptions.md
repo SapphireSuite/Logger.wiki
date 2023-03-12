@@ -82,3 +82,16 @@ SA_ASSERT((NotEquals1, myInt1), MyChannel, "My details");
 Msg:    myInt1 != i(1) => { 1 != 1 }: Values must be NOT equal.
 Dets:   My details
 ```
+
+
+
+# Nullptr
+The **Nullptr** exception is used to check the **NON-nullity** of a pointer. Throw on **null** pointer provided.
+```cpp
+SA_ASSERT((Nullptr, myPtr), MyChannel, "My details");
+```
+```
+[17:18:5] {AssertFailure - MyChannel}   main.cpp:48 - int main()
+Msg:    myPtr must be not null!
+Dets:   My details
+```
