@@ -1,4 +1,4 @@
-# Callback
+# Callback Init
 
 Logger callback is init by default with simple console output.\
 For **simple** custom logging, set the callback to your custom implementation:
