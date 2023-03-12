@@ -1,3 +1,6 @@
+By default, logging using [_Macros_](https://github.com/SapphireSuite/Logger/wiki/Macros) will automatically output in the console (simple logging, no colors).\
+**No initialization** is required. However, for custom implementation and advanced logging, multiple initialization are possible.
+
 # Callback Init
 
 Logger callback is init by default with simple console output.\
