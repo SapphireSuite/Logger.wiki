@@ -15,7 +15,7 @@ Parenthesis `(` `)` must then be added to **encapsulate** the string and all the
 ```cpp
 SA_LOG("Hello");                                                                     // No formatting.
 SA_LOG(("My formatted string with %1 and %2!", myArg1, myArg2));                     // Format.
-SA_LOG(("My formatted string with %1 and %2!", myArg1, myArg2), Normal, MyChannel);  //Additional parameters LogLevel and Channel must be outside of formatting ().
-SA_LOG("Hello", Normal, MyChannel, ("My %1 formatted %1 details!", myArg1));          // Formatted details.
+SA_LOG(("My formatted string with %1 and %2!", myArg1, myArg2), Normal, MyChannel);  // Additional parameters LogLevel and Channel must be outside of formatting ().
+SA_LOG("Hello", Normal, MyChannel, ("My %1 formatted %1 details!", myArg1));         // Formatted details.
 ```
 See example [main.cpp](https://github.com/SapphireSuite/Logger/blob/main/Tests/Prototype/main.cpp) for more examples.
