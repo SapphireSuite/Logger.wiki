@@ -10,6 +10,7 @@ SA_LOG(_str, _lvl = Normal, _channel = Default, _details = "");
 Examples:
 ```cpp
 SA_LOG("Hello");                                                 // Log with 'Normal' level in 'Default' channel.
+SA_LOG(myInt);                                                   // Automatically convert to string using SA::ToString()
 SA_LOG("Initialization success", Info);                          // 'Info' level in 'Default' channel.
 SA_LOG("Initialization success", Info, MyAPIChannel);            // 'Info' level in 'MyAPIChannel' channel.
 SA_LOG(("Hello with params: %1 %2", myInt, myStr), Info);	 // String with parameter formatting.
