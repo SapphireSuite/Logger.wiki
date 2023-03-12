@@ -57,8 +57,8 @@ SA_ASSERT((_exceptionType, _params...), _channel = Default, _details = "");
 ```
 Examples:
 ```cpp
-SA_ASSERT((OutOfBound, 2, 0, 10), Default)	// Doesn't throw Exception_OutOfBound because 2 is in the range [0, 10].
-SA_ASSERT((OutOfBound, 2, 5, 10), Default)	// Throw Exception_OutOfBound because 2 is not in the range [5, 10].
+SA_ASSERT((OutOfBound, 2, 0, 10), Default);	// Doesn't throw Exception_OutOfBound because 2 is in the range [0, 10].
+SA_ASSERT((OutOfBound, 2, 5, 10), Default);	// Throw Exception_OutOfBound because 2 is not in the range [5, 10].
 ```
 
 See [Exceptions](https://github.com/SapphireSuite/Logger/wiki/Exceptions) for the list of provided **exception types** and how to implement custom exception types.
