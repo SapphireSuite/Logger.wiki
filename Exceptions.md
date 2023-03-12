@@ -95,3 +95,38 @@ SA_ASSERT((Nullptr, myPtr), MyChannel, "My details");
 Msg:    myPtr must be not null!
 Dets:   My details
 ```
+
+
+# OutOfRange
+The **OutOfRange** exception is used to check index access range.\
+`currIndex` (index to access), `minBound`, and `maxBound` arguments must be provided. Their names and values will automatically be logged.
+```cpp
+SA_ASSERT((OutOfRange, myIndex, minBound, maxBound), MyChannel, "My details");
+```
+```
+[17:22:25] {AssertFailure - MyChannel}  main.cpp:53 - int main()
+Msg:    Index 'myIndex' [9] is out of range ['minBound';'maxBound'] => [1;7]
+Dets:   My details
+```
+
+
+
+# OutOfArrayRange
+The **OutOfArrayRange** exception is used to check index access range within an array.\
+Any array time can be provided, however the `size()` method must be implemented.\
+`currIndex` (index to access) and `array` must be provided. Additional `minBound` and `maxBound` within the array size can be provided. All their names and values will automatically be logged.
+```cpp
+int myIndex = 1;
+std::vector<int> vector = {1, 5, 3, 8, 6, 2};
+SA_ASSERT((OutOfArrayRange, myIndex, vector), MyChannel, "My details");
+SA_ASSERT((OutOfArrayRange, myIndex, vector, 2, 4), MyChannel, "My details");
+```
+```
+[17:27:25] {AssertSuccess - MyChannel}  main.cpp:58 - int main()
+Msg:    Index 'myIndex' [1] is out of array 'vector' range [0;5]
+Dets:   My details
+
+[17:27:25] {AssertFailure - MyChannel}  main.cpp:59 - int main()
+Msg:    Index 'myIndex' [1] is out of array 'vector' range [2;4]
+Dets:   My details
+```
