@@ -14,4 +14,5 @@
   - [OutOfRange](https://github.com/SapphireSuite/Logger/wiki/Exceptions#outOfRange)
   - [OutOfArrayRange](https://github.com/SapphireSuite/Logger/wiki/Exceptions#outOfArrayRange)
 - [LogStreams](https://github.com/SapphireSuite/Logger/wiki/LogStreams)
+- [ToString](https://github.com/SapphireSuite/Logger/wiki/ToString)
 - [String Formatting](https://github.com/SapphireSuite/Logger/wiki/StringFormatting)
