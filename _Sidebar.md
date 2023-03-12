@@ -9,7 +9,7 @@
   - [Default](https://github.com/SapphireSuite/Logger/wiki/Exceptions#default)
   - [Equals](https://github.com/SapphireSuite/Logger/wiki/Exceptions#equals)
   - [NotEquals](https://github.com/SapphireSuite/Logger/wiki/Exceptions#notEquals)
-  - [Nullptr](https://github.com/SapphireSuite/Logger/wiki/Exception_Nullptr)
+  - [Nullptr](https://github.com/SapphireSuite/Logger/wiki/Exceptions#nullptr)
   - [OutOfRange](https://github.com/SapphireSuite/Logger/wiki/Exception_OutOfRange)
   - [OutOfArrayRange](https://github.com/SapphireSuite/Logger/wiki/Exception_OutOfArrayRange)
 - [LogStreams](https://github.com/SapphireSuite/Logger/wiki/LogStreams)
