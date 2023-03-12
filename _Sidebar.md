@@ -1,0 +1,1 @@
+- [LogStreams](https://github.com/SapphireSuite/Logger/wiki/LogStreams)
