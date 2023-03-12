@@ -1,4 +1,4 @@
-- [Init](https://github.com/SapphireSuite/Logger/wiki/Init)
+- [Init](https://github.com/SapphireSuite/Logger/wiki/Initialization)
 - [LogLevel](https://github.com/SapphireSuite/Logger/wiki/LogLevel)
 - [LogChannel](https://github.com/SapphireSuite/Logger/wiki/LogChannel)
 - [Macros](https://github.com/SapphireSuite/Logger/wiki/Macros)
