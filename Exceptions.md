@@ -23,6 +23,7 @@ SA_ASSERT((Equals, myInt1, myInt2), MyChannel, "My details");
 Msg:    'myInt1' == 'myInt2' => { 1 == 2 }: Values must be equal.
 Dets:   My details
 ```
+For **float** and **double** parameters, a '_NearlyEquals_' is performed using [`std::numeric_limits<T>::epsilon()`](https://en.cppreference.com/w/cpp/types/numeric_limits/epsilon).
 
 ## Equals0
 Specialization for friendly **equals 0** checks.
