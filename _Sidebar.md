@@ -7,3 +7,4 @@
   - [OutOfRange](https://github.com/SapphireSuite/Logger/wiki/Exception_OutOfRange)
   - [OutOfArrayRange](https://github.com/SapphireSuite/Logger/wiki/Exception_OutOfArrayRange)
 - [LogStreams](https://github.com/SapphireSuite/Logger/wiki/LogStreams)
+- [String Formatting](https://github.com/SapphireSuite/Logger/wiki/StringFormatting)
