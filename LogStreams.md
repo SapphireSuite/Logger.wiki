@@ -38,3 +38,5 @@ MyCustomLogStream& myStream = SA::Debug::logger->CreateLogStream<MyCustomLogStre
 // Edit stream parameters.
 myStream.f = 5.2f;
 ```
+
+See [ConsoleLogStream](https://github.com/SapphireSuite/Logger/blob/main/Include/SA/Logger/Streams/Console/ConsoleLogStream.hpp) or [FileLogStream](https://github.com/SapphireSuite/Logger/blob/main/Include/SA/Logger/Streams/File/FileLogStream.hpp) for exemple implementation.
