@@ -39,4 +39,4 @@ MyCustomLogStream& myStream = SA::Debug::logger->CreateLogStream<MyCustomLogStre
 myStream.f = 5.2f;
 ```
 
-See **ConsoleLogStream**[.hpp](https://github.com/SapphireSuite/Logger/blob/main/Include/SA/Logger/Streams/Console/ConsoleLogStream.hpp)/[.cpp](https://github.com/SapphireSuite/Logger/blob/main/Source/SA/Logger/Streams/Console/ConsoleLogStream.hpp) or **FileLogStream**[.hpp](https://github.com/SapphireSuite/Logger/blob/main/Include/SA/Logger/Streams/File/FileLogStream.hpp)/[.cpp](https://github.com/SapphireSuite/Logger/blob/main/Source/SA/Logger/Streams/File/FileLogStream.hpp) for exemple implementation.
+See **ConsoleLogStream**[.hpp](https://github.com/SapphireSuite/Logger/blob/main/Include/SA/Logger/Streams/Console/ConsoleLogStream.hpp)/[.cpp](https://github.com/SapphireSuite/Logger/blob/main/Source/SA/Logger/Streams/Console/ConsoleLogStream.cpp) or **FileLogStream**[.hpp](https://github.com/SapphireSuite/Logger/blob/main/Include/SA/Logger/Streams/File/FileLogStream.hpp)/[.cpp](https://github.com/SapphireSuite/Logger/blob/main/Source/SA/Logger/Streams/File/FileLogStream.cpp) for exemple implementation.
