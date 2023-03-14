@@ -12,7 +12,7 @@ cslStream.levelFlags |= SA::LogLevel::AssertionSuccess;
 ```
 
 ## Custom implementation
-**Extend** the log stream system by implementing your own class:
+**Extend** the log stream system by implementing your own stream class:
 ```cpp
 class MyCustomLogStream : ALogStream
 {
