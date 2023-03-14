@@ -6,7 +6,7 @@ target_link_libraries(<target> <link> SA_Logger)
 
 # No Init
 By default, **No initialization** is required.\
-Logging using [_Macros_](https://github.com/SapphireSuite/Logger/wiki/Macros) will automatically output in the console (simple logging, no colors).\
+Logging using [_Macros_](https://github.com/SapphireSuite/Logger/wiki/Macros) will automatically output in the console (simple logging, no colors).
 ```cpp
 SA_LOG("Hello, World!");
 ```
