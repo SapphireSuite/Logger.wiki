@@ -140,5 +140,7 @@ Dets:   My details
 [17:27:25] {AssertFailure - MyChannel}  main.cpp:59 - int main()
 Msg:    Index 'myIndex' [1] must be in array 'vector' range [2;4]
 Dets:   My details
+
+terminate called after throwing an instance of 'SA::Exception_OutOfArrayRange'
 ```
 See [unit tests](https://github.com/SapphireSuite/Logger/blob/main/Tests/UnitTests/Exceptions/Exception_OutOfArrayRangeTests.cpp) for more examples.
