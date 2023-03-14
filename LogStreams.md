@@ -1,5 +1,5 @@
 **LogStreams** are classes that can be created and registered into the logger for **custom log output**.\
-By default, a ALogStream has a `levelFlags` (see [LogLevel](https://github.com/SapphireSuite/Logger/wiki/LogLevel)) and a `channelFilter` (see [LogChannel](https://github.com/SapphireSuite/Logger/wiki/LogChannel)) to filter levels and channels.\
+By default, a ALogStream has a `levelFlags` (see [LogLevel](https://github.com/SapphireSuite/Logger/wiki/LogLevel)) and a `channelFilter` (see [LogChannel](https://github.com/SapphireSuite/Logger/wiki/LogChannel)) to filter levels and channels.
 ```cpp
 // Create and register LogStream.
 SA::ConsoleLogStream& cslStream  = SA::Debug::logger->CreateLogStream<SA::ConsoleLogStream>();
