@@ -128,17 +128,17 @@ Any array type can be provided, however the `size()` method must be implemented.
 `currIndex` (index to access) and `array` must be provided. Additional `minBound` and `maxBound` within the array size can be provided. All their names and values will automatically be logged.
 ```cpp
 int myIndex = 1;
-std::vector<int> vector = {1, 5, 3, 8, 6, 2};
-SA_ASSERT((OutOfArrayRange, myIndex, vector), MyChannel, "My details");
-SA_ASSERT((OutOfArrayRange, myIndex, vector, 2, 4), MyChannel, "My details");
+std::vector<int> myVector = {1, 5, 3, 8, 6, 2};
+SA_ASSERT((OutOfArrayRange, myIndex, myVector), MyChannel, "My details");
+SA_ASSERT((OutOfArrayRange, myIndex, myVector, 2, 4), MyChannel, "My details");
 ```
 ```
 [17:27:25] {AssertSuccess - MyChannel}  main.cpp:58 - int main()
-Msg:    Index 'myIndex' [1] must be in array 'vector' range [0;5]
+Msg:    Index 'myIndex' [1] must be in array 'myVector' range [0;5]
 Dets:   My details
 
 [17:27:25] {AssertFailure - MyChannel}  main.cpp:59 - int main()
-Msg:    Index 'myIndex' [1] must be in array 'vector' range [2;4]
+Msg:    Index 'myIndex' [1] must be in array 'myVector' range [2;4]
 Dets:   My details
 
 terminate called after throwing an instance of 'SA::Exception_OutOfArrayRange'
