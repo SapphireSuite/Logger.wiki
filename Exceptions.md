@@ -134,11 +134,11 @@ SA_ASSERT((OutOfArrayRange, myIndex, vector, 2, 4), MyChannel, "My details");
 ```
 ```
 [17:27:25] {AssertSuccess - MyChannel}  main.cpp:58 - int main()
-Msg:    Index 'myIndex' [1] is out of array 'vector' range [0;5]
+Msg:    Index 'myIndex' [1] must be in array 'vector' range [0;5]
 Dets:   My details
 
 [17:27:25] {AssertFailure - MyChannel}  main.cpp:59 - int main()
-Msg:    Index 'myIndex' [1] is out of array 'vector' range [2;4]
+Msg:    Index 'myIndex' [1] must be in array 'vector' range [2;4]
 Dets:   My details
 ```
 See [unit tests](https://github.com/SapphireSuite/Logger/blob/main/Tests/UnitTests/Exceptions/Exception_OutOfArrayRangeTests.cpp) for more examples.
