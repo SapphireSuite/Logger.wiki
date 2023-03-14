@@ -124,7 +124,7 @@ See [unit tests](https://github.com/SapphireSuite/Logger/blob/main/Tests/UnitTes
 
 # OutOfArrayRange
 The **OutOfArrayRange** exception is used to check index access range within an array.\
-Any array time can be provided, however the `size()` method must be implemented.\
+Any array type can be provided, however the `size()` method must be implemented.\
 `currIndex` (index to access) and `array` must be provided. Additional `minBound` and `maxBound` within the array size can be provided. All their names and values will automatically be logged.
 ```cpp
 int myIndex = 1;
