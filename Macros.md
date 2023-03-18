@@ -49,10 +49,10 @@ The **_str** and **_details** parameters can use [_StringFormatting_](https://gi
 
 
 # SA_WARN
-The _SA_WARN_ macro is used to conditionally (on **false** predicate) log a **warning** in an optionnal channel with details.\
+The _SA_WARN_ macro is used to conditionally (on **false** predicate) log a **warning** in an optional channel with details.\
 The predicate as a string is automatically logged:
 ```cpp
-SA_WARN(_predicate, _channel = Default, _details = "");
+SA_WARN(_predicate, _channel = Default, _details = "", _postCmd);
 ```
 Examples:
 ```cpp
@@ -81,13 +81,31 @@ Dets:   My details 2
 
 The **_details** parameter can use [_StringFormatting_](https://github.com/SapphireSuite/Logger/wiki/StringFormatting)
 
+An optional **post-log command** can be added, usually to easily add a return value, and will be used **only** on **false** predicate:
+```cpp
+SA_WARN(myInt == 1, MyAPIChannel, "My details", return -1)
+
+// Same as
+
+#if SA_DEBUG
+
+if(myInt != -1)
+{
+    SA_LOG(("{ %1 == 1 } evaluated to false!", myInt), Warning, MyAPIChannel, "My details")
+    return -1;
+}
+
+#endif
+```
+**Any instruction** can be used as a post command, such as `return`, `continue`, `break`, or any custom code.
+
 
 
 # SA_ERROR
 The _SA_ERROR_ macro is used to conditionally (on **false** predicate) log an **error** in an optional channel with details.\
 The predicate as a string is automatically logged:
 ```cpp
-SA_ERROR(_predicate, _channel = Default, _details = "");
+SA_ERROR(_predicate, _channel = Default, _details = "", _postCmd);
 ```
 Examples:
 ```cpp
@@ -115,6 +133,25 @@ Dets:   My details 2
 ```
 
 The **_details** parameter can use [_StringFormatting_](https://github.com/SapphireSuite/Logger/wiki/StringFormatting)
+
+An optional **post-log command** can be added, usually to easily add a return value, and will be used **only** on **false** predicate:
+```cpp
+SA_ERROR(myInt == 1, MyAPIChannel, "My details", return -1)
+
+// Same as
+
+#if SA_DEBUG
+
+if(myInt != -1)
+{
+    SA_LOG(("{ %1 == 1 } evaluated to false!", myInt), Error, MyAPIChannel, "My details")
+    return -1;
+}
+
+#endif
+```
+**Any instruction** can be used as a post command, such as `return`, `continue`, `break`, or any custom code.
+
 
 
 # SA_ASSERT
