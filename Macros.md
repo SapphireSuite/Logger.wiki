@@ -48,6 +48,35 @@ The **_str** and **_details** parameters can use [_StringFormatting_](https://gi
 
 
 
+# SA_LOG_RAII
+The _SA_LOG_RAII_ macro is used to **delay** SA_LOG at the end of the current scope `{` `}` using the [RAII design](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization).\
+It is used the exact same way as _SA_LOG_.
+```cpp
+{
+    SA_LOG_RAII("Log RAII 1", Info, SA.RAIIChan);
+
+    SA_LOG("Normal log", Error);
+
+    {
+        SA_LOG_RAII("RAII 2!", Warning, SA.RAIIChan, L"After Normal and Before RAII 1")
+    }
+}
+```
+```
+[15:46:27] {Error - Default}    main.cpp:84 - int main()
+Msg:    Normal log!
+
+[15:46:27] {Warning - SA.RAIIChan}      main.cpp:87 - int main()
+Msg:    RAII 2!
+Dets:   After Normal and Before RAII 1
+
+[15:46:27] {Info - SA.RAIIChan} main.cpp:82 - int main()
+Msg:    RAII 1!
+```
+/!\ Only **one** _SA_LOG_RAII_ can be used **per scope**. Nested scopes are supported
+
+
+
 # SA_WARN
 The _SA_WARN_ macro is used to conditionally (on **false** predicate) log a **warning** in an optional channel with details.\
 The predicate as a string is automatically logged:
