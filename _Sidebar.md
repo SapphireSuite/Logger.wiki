@@ -3,6 +3,7 @@
 - [LogChannel](https://github.com/SapphireSuite/Logger/wiki/LogChannel)
 - [Macros](https://github.com/SapphireSuite/Logger/wiki/Macros)
   - [SA_LOG](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_log)
+  - [SA_LOG_RAII](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_log_raii)
   - [SA_WARN](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_warn)
   - [SA_ERROR](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_error)
   - [SA_ASSERT](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_assert)
