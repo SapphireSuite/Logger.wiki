@@ -144,3 +144,79 @@ Dets:   My details
 terminate called after throwing an instance of 'SA::Exception_OutOfArrayRange'
 ```
 See [unit tests](https://github.com/SapphireSuite/Logger/blob/main/Tests/UnitTests/Exceptions/Exception_OutOfArrayRangeTests.cpp) for more examples.
+
+
+
+# Custom Exception
+The exception system can easily be **extended** by creating a **custom** exception **type** and providing a _construction-helper_ **macro**.\
+First, start by defining the new exception class.
+```cpp
+#include <SA/Logger/Exceptions/Exception.hpp>
+
+namespace MyNamespace
+{
+    // Custom Exception class.
+    class MyException : public SA::Exception
+    {
+    public:
+        int i = 0;
+        float f = 0.0f;
+
+        MyException(
+            BaseInfo _info,              // Required info for Exception system.
+            int _i,                      // 'i' Value
+            std::wstring _iStr,          // Input 'i' variable name.
+            float _f,                    // 'f' Value
+            std::wstring _fStr,          // Input 'f' variable name.
+            std::wstring _details = L""  // Must have L"" default parameter to make it optional.
+        )  noexcept :
+            Exception(
+                std::move(_info),
+                _i >= 2 * _f,            // Predicate
+                SA::StringFormat(L"\'%1\' >= 2 * \'%2\' => { %3 >= 2 * %4 }: evaluated to false!", _iStr, _fStr, _i, _f), // Message
+                std::move(_details)
+            ),
+
+            // Save input parameters' value.
+            i{ _i },
+            f{ _f }
+        {
+        }
+    };
+} // MyNamespace
+```
+Then, below the class definition, add the _constructor-helper_ macro definition with the name `__SA_CREATE_EXCEPTION_<exception_type_name>`.
+```cpp
+/// Define constructor-helper macro.
+#define __SA_CREATE_EXCEPTION_MyException(_baseInfo, _i, _f, ...) MyNamespace::MyException(\
+		_baseInfo,\
+		_i,\
+		SA_WSTR(_i),\
+		_f,\
+		SA_WSTR(_f),\
+		##__VA_ARGS__\
+	)
+```
+This macro will receive the **_params...** from the [_SA_ASSERT_](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_assert) macro and is made to generate **additional custom parameters** to build the exception (ex: get input parameters' name). The `_baseInfo` will always be automatically provided and must be forwarded to the exception, and the macro **must** always **end with** `...` and add `##__VA__ARGS__` at the end of the constructor to ensure optional parameters (such as details).\
+**/!\ Warning**: If the exception type is defined in a **namespace**, it **must be specified** within the _constructor-helper_ macro (`MyNamespace::MyException`).\
+After including the new exception type, it is ready to be used with the _SA_ASSERT_ macro:
+```cpp
+int myInt = 3;
+float myFloat = 2.0f;
+
+try
+{
+    SA_ASSERT((MyException, myInt, myFloat), TestChan.MyException, L"optional details!");
+}
+catch (MyException _exc)
+{
+    // Read values
+    _exc.i;
+    _exc.f;
+}
+```
+```
+[18:24:26] {AssertFailure - TestChan.MyException}       main.cpp:52 - int __cdecl main(void)
+Msg:    'myInt' >= 2 * 'myFloat' => { 3 >= 2 * 2.000000 }: evaluated to false!
+Dets:   optional details!
+```
