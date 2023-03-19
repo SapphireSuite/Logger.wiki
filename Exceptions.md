@@ -189,13 +189,13 @@ Then, below the class definition, add the _constructor-helper_ macro definition 
 ```cpp
 /// Define constructor-helper macro.
 #define __SA_CREATE_EXCEPTION_MyException(_baseInfo, _i, _f, ...) MyNamespace::MyException(\
-		_baseInfo,\
-		_i,\
-		SA_WSTR(_i),\
-		_f,\
-		SA_WSTR(_f),\
-		##__VA_ARGS__\
-	)
+    _baseInfo,\
+    _i,\
+    SA_WSTR(_i),\
+    _f,\
+    SA_WSTR(_f),\
+    ##__VA_ARGS__\
+)
 ```
 This macro will receive the **_params...** from the [_SA_ASSERT_](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_assert) macro and is made to generate **additional custom parameters** to build the exception (ex: get input parameters' name). The `_baseInfo` will always be automatically provided and must be forwarded to the exception, and the macro **must** always **end with** `...` and add `##__VA__ARGS__` at the end of the constructor to ensure optional parameters (such as details).\
 **/!\ Warning**: If the exception type is defined in a **namespace**, it **must be specified** within the _constructor-helper_ macro (`MyNamespace::MyException`).\
