@@ -168,13 +168,11 @@ namespace MyNamespace
             std::wstring _iStr,          // Input 'i' variable name.
             float _f,                    // 'f' Value
             std::wstring _fStr,          // Input 'f' variable name.
-            std::wstring _details = L""  // Must have L"" default parameter to make it optional.
         )  noexcept :
             Exception(
                 std::move(_info),
                 _i >= 2 * _f,            // Predicate
                 SA::StringFormat(L"\'%1\' >= 2 * \'%2\' => { %3 >= 2 * %4 }: evaluated to false!", _iStr, _fStr, _i, _f), // Message
-                std::move(_details)
             ),
 
             // Save input parameters' value.
@@ -185,19 +183,19 @@ namespace MyNamespace
     };
 } // MyNamespace
 ```
-Then, below the class definition, add the _constructor-helper_ macro definition with the name `__SA_CREATE_EXCEPTION_<exception_type_name>`.
+Then, below the class definition, add the _constructor-helper_ macro definition with the name `__SA_CREATE_EXCEPTION_<exception_type_name>`.\
+This allow the addition of preprocessed arguments for the exception construction (such as variable names).
 ```cpp
 /// Define constructor-helper macro.
-#define __SA_CREATE_EXCEPTION_MyException(_baseInfo, _i, _f, ...) MyNamespace::MyException(\
+#define __SA_CREATE_EXCEPTION_MyException(_baseInfo, _i, _f) MyNamespace::MyException(\
     _baseInfo,\
     _i,\
     SA_WSTR(_i),\
     _f,\
-    SA_WSTR(_f),\
-    ##__VA_ARGS__\
+    SA_WSTR(_f)\
 )
 ```
-This macro will receive the **_params...** from the [_SA_ASSERT_](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_assert) macro and is made to generate **additional custom parameters** to build the exception (ex: get input parameters' name). The `_baseInfo` will always be automatically provided and must be forwarded to the exception, and the macro **must** always **end with** `...` and add `##__VA__ARGS__` at the end of the constructor to ensure optional parameters (such as details).\
+This macro will receive the **_params...** from the [_SA_ASSERT_](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_assert) macro and is made to generate **additional custom parameters** to build the exception (ex: get input parameters' name). The `_baseInfo` will always be automatically provided and must be forwarded to the exception.\
 **/!\ Warning**: If the exception type is defined in a **namespace**, it **must be specified** within the _constructor-helper_ macro (`MyNamespace::MyException`).\
 After including the new exception type, it is ready to be used with the _SA_ASSERT_ macro:
 ```cpp
