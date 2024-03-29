@@ -20,26 +20,26 @@ SA_LOG("Hello", Info, MyChannel, "My details");			 // Additional details.
 SA_LOG("Hello", Info, MyChannel, ("My details %1", myInt));      // Use string formatting for details.
 ```
 ```
-[19:2:10] {Normal - Default}    main.cpp:53 - int main()
+[19:2:10][0] {Normal - Default}    main.cpp:53 - int main()
 Msg:    Hello
 
-[19:2:10] {Normal - Default}    main.cpp:54 - int main()
+[19:2:10][0] {Normal - Default}    main.cpp:54 - int main()
 Msg:    2
 
-[19:2:10] {Info - Default}      main.cpp:55 - int main()
+[19:2:10][0] {Info - Default}      main.cpp:55 - int main()
 Msg:    Initialization success
 
-[19:2:10] {Info - MyAPIChannel} main.cpp:56 - int main()
+[19:2:10][0] {Info - MyAPIChannel} main.cpp:56 - int main()
 Msg:    Initialization success
 
-[19:2:10] {Info - Default}      main.cpp:57 - int main()
+[19:2:10][0] {Info - Default}      main.cpp:57 - int main()
 Msg:    Hello with params: 2 myString
 
-[19:2:10] {Info - MyChannel}    main.cpp:58 - int main()
+[19:2:10][0] {Info - MyChannel}    main.cpp:58 - int main()
 Msg:    Hello
 Dets:   My details
 
-[19:2:10] {Info - MyChannel}    main.cpp:59 - int main()
+[19:2:10][0] {Info - MyChannel}    main.cpp:59 - int main()
 Msg:    Hello
 Dets:   My details 2
 ```
@@ -63,14 +63,14 @@ It is used the exact same way as _SA_LOG_.
 }
 ```
 ```
-[15:46:27] {Error - Default}    main.cpp:84 - int main()
+[15:46:27][0] {Error - Default}    main.cpp:84 - int main()
 Msg:    Normal log!
 
-[15:46:27] {Warning - SA.RAIIChan}      main.cpp:87 - int main()
+[15:46:27][0] {Warning - SA.RAIIChan}      main.cpp:87 - int main()
 Msg:    RAII 2!
 Dets:   After Normal and Before RAII 1
 
-[15:46:27] {Info - SA.RAIIChan} main.cpp:82 - int main()
+[15:46:27][0] {Info - SA.RAIIChan} main.cpp:82 - int main()
 Msg:    RAII 1!
 ```
 /!\ Only **one** _SA_LOG_RAII_ can be used **per scope**. Nested scopes are supported
@@ -93,17 +93,17 @@ SA_WARN(myInt == 1, MyAPIChannel, "My details");              // Additional deta
 SA_WARN(myInt == 1, MyAPIChannel, ("My details %1", myInt));  // Use string formatting for details.
 ```
 ```
-[19:3:9] {Warning - Default}    main.cpp:53 - int main()
+[19:3:9][0] {Warning - Default}    main.cpp:53 - int main()
 Msg:    { myInt == 1 }  evaluated to false!
 
-[19:3:9] {Warning - MyAPIChannel}       main.cpp:56 - int main()
+[19:3:9][0] {Warning - MyAPIChannel}       main.cpp:56 - int main()
 Msg:    { myInt == 1 }  evaluated to false!
 
-[19:3:9] {Warning - MyAPIChannel}       main.cpp:57 - int main()
+[19:3:9][0] {Warning - MyAPIChannel}       main.cpp:57 - int main()
 Msg:    { myInt == 1 }  evaluated to false!
 Dets:   My details
 
-[19:3:9] {Warning - MyAPIChannel}       main.cpp:58 - int main()
+[19:3:9][0] {Warning - MyAPIChannel}       main.cpp:58 - int main()
 Msg:    { myInt == 1 }  evaluated to false!
 Dets:   My details 2
 ```
@@ -146,17 +146,17 @@ SA_ERROR(myInt == 1, MyAPIChannel, "My details");              // Additional det
 SA_ERROR(myInt == 1, MyAPIChannel, ("My details %1", myInt));  // Use string formatting for details.
 ```
 ```
-[19:4:38] {Error - Default}     main.cpp:53 - int main()
+[19:4:38][0] {Error - Default}     main.cpp:53 - int main()
 Msg:    { myInt == 1 }  evaluated to false!
 
-[19:4:38] {Error - MyAPIChannel}        main.cpp:56 - int main()
+[19:4:38][0] {Error - MyAPIChannel}        main.cpp:56 - int main()
 Msg:    { myInt == 1 }  evaluated to false!
 
-[19:4:38] {Error - MyAPIChannel}        main.cpp:57 - int main()
+[19:4:38][0] {Error - MyAPIChannel}        main.cpp:57 - int main()
 Msg:    { myInt == 1 }  evaluated to false!
 Dets:   My details
 
-[19:4:38] {Error - MyAPIChannel}        main.cpp:58 - int main()
+[19:4:38][0] {Error - MyAPIChannel}        main.cpp:58 - int main()
 Msg:    { myInt == 1 }  evaluated to false!
 Dets:   My details 2
 ```
@@ -199,10 +199,10 @@ SA_ASSERT((OutOfRange, myIndex, minBound, maxBound), Default);	// Doesn't throw 
 SA_ASSERT((OutOfRange, myIndex, 5, maxBound), Default, "My Details!");	// Throw Exception_OutOfBound: 2 is not in the range [5, 10].
 ```
 ```
-[19:7:39] {AssertSuccess - Default}     main.cpp:54 - int main()
+[19:7:39][0] {AssertSuccess - Default}     main.cpp:54 - int main()
 Msg:    Index 'myIndex' [2] is out of range ['minBound';'maxBound'] => [0;10]
 
-[19:7:39] {AssertFailure - Default}     main.cpp:55 - int main()
+[19:7:39][0] {AssertFailure - Default}     main.cpp:55 - int main()
 Msg:    Index 'myIndex' [2] is out of range ['5';'maxBound'] => [5;10]
 Dets:   My Details!
 
