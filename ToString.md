@@ -32,7 +32,7 @@ namespace SA
 }
 ```
 ```
-[18:42:12] {Normal - Default}   main.cpp:55 - int main()
+[18:42:12][0] {Normal - Default}   main.cpp:55 - int main()
 Msg:    MyNamespace::MyClass: 72
 ```
 See [main.cpp](https://github.com/SapphireSuite/Logger/blob/main/Tests/Prototype/main.cpp) for a complete example.
