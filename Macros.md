@@ -90,7 +90,7 @@ SA_WARN(myInt == 1);                                          // Log "'myValue =
 
 SA_WARN(myInt == 1, MyAPIChannel);                            // Optional 'MyAPIChannel' channel.
 SA_WARN(myInt == 1, MyAPIChannel, "My details");              // Additional details (formatting possible).
-SA_WARN(myInt == 1, MyAPIChannel, ("My details %1", myInt));  // Use string formatting for details.
+SA_WARN(myInt == 1, MyAPIChannel, ("myInt == %1", myInt));    // Use string formatting for details.
 ```
 ```
 [19:3:9][0] {Warning - Default}    main.cpp:53 - int main()
@@ -105,14 +105,14 @@ Dets:   My details
 
 [19:3:9][0] {Warning - MyAPIChannel}       main.cpp:58 - int main()
 Msg:    { myInt == 1 }  evaluated to false!
-Dets:   My details 2
+Dets:   myInt == 2
 ```
 
 The **_details** parameter can use [_StringFormatting_](https://github.com/SapphireSuite/Logger/wiki/StringFormatting)
 
 An optional **post-log command** can be added, usually to easily add a return value, and will be used **only** on **false** predicate:
 ```cpp
-SA_WARN(myInt == 1, MyAPIChannel, "My details", return -1)
+SA_WARN(myInt == 1, MyAPIChannel, ("myInt == %1", myInt), return -1);
 
 // Same as
 
@@ -120,7 +120,7 @@ SA_WARN(myInt == 1, MyAPIChannel, "My details", return -1)
 
 if(myInt != -1)
 {
-    SA_LOG(("{ %1 == 1 } evaluated to false!", myInt), Warning, MyAPIChannel, "My details")
+    SA_LOG("{ " SA_STR(myInt) " == 1 } evaluated to false!", Warning, MyAPIChannel, ("myInt == %1", myInt));
     return -1;
 }
 
@@ -143,7 +143,7 @@ SA_ERROR(myInt == 1);                                          // Log "'myValue 
 
 SA_ERROR(myInt == 1, MyAPIChannel);                            // Optional 'MyAPIChannel' channel.
 SA_ERROR(myInt == 1, MyAPIChannel, "My details");              // Additional details (formatting possible).
-SA_ERROR(myInt == 1, MyAPIChannel, ("My details %1", myInt));  // Use string formatting for details.
+SA_ERROR(myInt == 1, MyAPIChannel, ("myInt == %1", myInt));    // Use string formatting for details.
 ```
 ```
 [19:4:38][0] {Error - Default}     main.cpp:53 - int main()
@@ -158,14 +158,14 @@ Dets:   My details
 
 [19:4:38][0] {Error - MyAPIChannel}        main.cpp:58 - int main()
 Msg:    { myInt == 1 }  evaluated to false!
-Dets:   My details 2
+Dets:   myInt == 2
 ```
 
 The **_details** parameter can use [_StringFormatting_](https://github.com/SapphireSuite/Logger/wiki/StringFormatting)
 
 An optional **post-log command** can be added, usually to easily add a return value, and will be used **only** on **false** predicate:
 ```cpp
-SA_ERROR(myInt == 1, MyAPIChannel, "My details", return -1)
+SA_ERROR(myInt == 1, MyAPIChannel, ("myInt == %1", myInt), return -1);
 
 // Same as
 
@@ -173,7 +173,7 @@ SA_ERROR(myInt == 1, MyAPIChannel, "My details", return -1)
 
 if(myInt != -1)
 {
-    SA_LOG(("{ %1 == 1 } evaluated to false!", myInt), Error, MyAPIChannel, "My details")
+    SA_LOG("{ " SA_STR(myInt) " == 1 } evaluated to false!", Error, MyAPIChannel, ("myInt == %1", myInt));
     return -1;
 }
 
