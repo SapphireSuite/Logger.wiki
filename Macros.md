@@ -212,3 +212,32 @@ terminate called after throwing an instance of 'SA::Exception_OutOfRange'
 The **_details** parameter can use [_StringFormatting_](https://github.com/SapphireSuite/Logger/wiki/StringFormatting)
 
 See [Exceptions](https://github.com/SapphireSuite/Logger/wiki/Exceptions) for the list of provided **exception types** and how to implement custom exception types.
+
+
+
+# SA_LOG_END_OF_FRAME
+The _SA_LOG_END_OF_FRAME_ macro is used to increment the frame number tracked by the logger, which is then output during logging.\
+The frame number loops in the range [0;999].
+```cpp
+SA_LOG_END_OF_FRAME()
+```
+Example:
+```cpp
+while(bIsRunning)
+{
+    SA_LOG("Hello");
+
+    SA_LOG_END_OF_FRAME()
+}
+```
+```
+[9:38:7][0] {Normal - Default}     main.cpp:59 - int main()
+Msg:    Hello
+
+[9:38:7][1] {Normal - Default}     main.cpp:59 - int main()
+Msg:    Hello
+
+[9:38:7][2] {Normal - Default}     main.cpp:59 - int main()
+Msg:    Hello
+...
+```
