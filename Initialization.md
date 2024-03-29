@@ -11,7 +11,7 @@ Logging using [_Macros_](https://github.com/SapphireSuite/Logger/wiki/Macros) wi
 SA_LOG("Hello, World!");
 ```
 ```
-[18:44:14] {Normal - Default}   main.cpp:50 - int main()
+[18:44:14][0] {Normal - Default}   main.cpp:50 - int main()
 Msg:    Hello, World!
 ```
 
