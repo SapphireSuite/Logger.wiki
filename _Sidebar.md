@@ -7,6 +7,7 @@
   - [SA_WARN](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_warn)
   - [SA_ERROR](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_error)
   - [SA_ASSERT](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_assert)
+  - [SA_LOG_END_OF_FRAME](https://github.com/SapphireSuite/Logger/wiki/Macros#sa_log_end_of_frame)
 - [Exceptions](https://github.com/SapphireSuite/Logger/wiki/Exceptions)
   - [Default](https://github.com/SapphireSuite/Logger/wiki/Exceptions#default)
   - [Equals](https://github.com/SapphireSuite/Logger/wiki/Exceptions#equals)
