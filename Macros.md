@@ -73,7 +73,6 @@ Dets:   After Normal and Before RAII 1
 [15:46:27][0] {Info - SA.RAIIChan} main.cpp:82 - int main()
 Msg:    RAII 1!
 ```
-/!\ Only **one** _SA_LOG_RAII_ can be used **per scope**. Nested scopes are supported
 
 
 
