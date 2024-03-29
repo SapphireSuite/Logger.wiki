@@ -5,7 +5,7 @@ The predicate will automatically be logged as a string in the message.
 SA_ASSERT((Default, MyInit()), MyChannel, "MyAPI initialization failed");
 ```
 ```
-[17:3:11] {AssertFailure - MyChannel}   main.cpp:37 - int main()
+[17:3:11][0] {AssertFailure - MyChannel}   main.cpp:37 - int main()
 Msg:    MyInit()        evaluated to false!
 Dets:   MyAPI initialization failed
 ```
@@ -20,7 +20,7 @@ The **Equals** exception is used to ensure **equality** (throw on failure aka NO
 SA_ASSERT((Equals, myInt1, myInt2), MyChannel, "My details");
 ```
 ```
-[17:4:4] {AssertFailure - MyChannel}    main.cpp:38 - int main()
+[17:4:4][0] {AssertFailure - MyChannel}    main.cpp:38 - int main()
 Msg:    'myInt1' == 'myInt2' => { 1 == 2 }: Values must be equal.
 Dets:   My details
 ```
@@ -34,7 +34,7 @@ Specialization for friendly **equals 0** checks.
 SA_ASSERT((Equals0, myInt1), MyChannel, "My details");
 ```
 ```
-[17:8:41] {AssertFailure - MyChannel}   main.cpp:43 - int main()
+[17:8:41][0] {AssertFailure - MyChannel}   main.cpp:43 - int main()
 Msg:    myInt1 == i() => { 1 == 0 }: Values must be equal.
 Dets:   My details
 ```
@@ -46,7 +46,7 @@ Specialization for friendly **equals 1** checks.
 SA_ASSERT((Equals1, myInt1), MyChannel, "My details");
 ```
 ```
-[17:9:36] {AssertSuccess - MyChannel}   main.cpp:43 - int main()
+[17:9:36][0] {AssertSuccess - MyChannel}   main.cpp:43 - int main()
 Msg:    myInt1 == i(1) => { 1 == 1 }: Values must be equal.
 Dets:   My details
 ```
@@ -60,7 +60,7 @@ The **NotEquals** exception is used to ensure **non-equality** (throw on failure
 SA_ASSERT((NotEquals, myInt1, myInt2), MyChannel, "My details");
 ```
 ```
-[17:4:4] {AssertSuccess - MyChannel}    main.cpp:38 - int main()
+[17:4:4][0] {AssertSuccess - MyChannel}    main.cpp:38 - int main()
 Msg:    'myInt1' != 'myInt2' => { 1 != 2 }: Values must be NOT equal.
 Dets:   My details
 ```
@@ -74,7 +74,7 @@ Specialization for friendly **not equals 0** checks.
 SA_ASSERT((NotEquals0, myInt1), MyChannel, "My details");
 ```
 ```
-[17:8:41] {AssertSuccess - MyChannel}   main.cpp:43 - int main()
+[17:8:41][0] {AssertSuccess - MyChannel}   main.cpp:43 - int main()
 Msg:    myInt1 != i() => { 1 != 0 }: Values must be NOT equal.
 Dets:   My details
 ```
@@ -86,7 +86,7 @@ Specialization for friendly **not equals 1** checks.
 SA_ASSERT((NotEquals1, myInt1), MyChannel, "My details");
 ```
 ```
-[17:9:36] {AssertFailure - MyChannel}   main.cpp:43 - int main()
+[17:9:36][0] {AssertFailure - MyChannel}   main.cpp:43 - int main()
 Msg:    myInt1 != i(1) => { 1 != 1 }: Values must be NOT equal.
 Dets:   My details
 ```
@@ -99,7 +99,7 @@ The **Nullptr** exception is used to check the **NON-nullity** of a pointer. Thr
 SA_ASSERT((Nullptr, myPtr), MyChannel, "My details");
 ```
 ```
-[17:18:5] {AssertFailure - MyChannel}   main.cpp:48 - int main()
+[17:18:5][0] {AssertFailure - MyChannel}   main.cpp:48 - int main()
 Msg:    myPtr must be not null!
 Dets:   My details
 ```
@@ -114,7 +114,7 @@ The **OutOfRange** exception is used to check index access range.\
 SA_ASSERT((OutOfRange, myIndex, minBound, maxBound), MyChannel, "My details");
 ```
 ```
-[17:22:25] {AssertFailure - MyChannel}  main.cpp:53 - int main()
+[17:22:25][0] {AssertFailure - MyChannel}  main.cpp:53 - int main()
 Msg:    Index 'myIndex' [9] is out of range ['minBound';'maxBound'] => [1;7]
 Dets:   My details
 ```
@@ -133,11 +133,11 @@ SA_ASSERT((OutOfArrayRange, myIndex, myVector), MyChannel, "My details");
 SA_ASSERT((OutOfArrayRange, myIndex, myVector, 2, 4), MyChannel, "My details");
 ```
 ```
-[17:27:25] {AssertSuccess - MyChannel}  main.cpp:58 - int main()
+[17:27:25][0] {AssertSuccess - MyChannel}  main.cpp:58 - int main()
 Msg:    Index 'myIndex' [1] must be in array 'myVector' range [0;5]
 Dets:   My details
 
-[17:27:25] {AssertFailure - MyChannel}  main.cpp:59 - int main()
+[17:27:25][0] {AssertFailure - MyChannel}  main.cpp:59 - int main()
 Msg:    Index 'myIndex' [1] must be in array 'myVector' range [2;4]
 Dets:   My details
 
@@ -214,7 +214,7 @@ catch (MyException _exc)
 }
 ```
 ```
-[18:24:26] {AssertFailure - TestChan.MyException}       main.cpp:52 - int __cdecl main(void)
+[18:24:26][0] {AssertFailure - TestChan.MyException}       main.cpp:52 - int __cdecl main(void)
 Msg:    'myInt' >= 2 * 'myFloat' => { 3 >= 2 * 2.000000 }: evaluated to false!
 Dets:   optional details!
 ```
