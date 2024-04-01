@@ -1,3 +1,23 @@
+A LogChannel is a **string** composed of **sub-channels** with **separators** (`./_-\|`).\
+When specifying a channel with the log macro, **no** `"` are required.\
+Example:
+```cpp
+SA_LOG("Hello", Normal, MyGlobalChannel.MySubChannel);
+```
+```
+[19:2:10][0] {Normal - MyGlobalChannel/MySubChannel}    main.cpp:53 - int main()
+Msg:    Hello
+```
+In order for a LogChannel to be **enabled**, all sub-channels parents must be **enabled**.\
+Example:
+```cpp
+// Output only if "SA", "SA.Render", "SA.Render.Vulkan", and "SA.Render.Vulkan.Texture" are enabled.
+SA_LOG("Texture Created.", Info, SA.Render.Vulkan.Texture);
+
+// Disable all sub-channels children of "SA.Render".
+SA::Debug::logger->DisableLogChannel(L"SA.Render");
+```
+
 # Enabling/Disabling LogChannel
 ## Global
 The functions `EnableLogChannel` and `DisableLogChannel` are accessible from the **Logger class** to enable/disable a log channel in all registered streams.\
